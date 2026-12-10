@@ -279,7 +279,7 @@ function applySheet(){computeDiff();
   const n1=REN.ep1[ALIAS.ep1[base]||base]||ALIAS.ep1[base]||base,n2=REN.ep2[ALIAS.ep2[base]||base]||ALIAS.ep2[base]||base;
   const e1=(SHEET.ep1||{})[n1]||{},e2=(SHEET.ep2||{})[n2]||{};
   const nid=DAY.ep==='ep1'?n1:DAY.ep==='ep2'?n2:(n2!==base?n2:n1);
-  const aliased=nid===ALIAS.ep1[base]||nid===ALIAS.ep2[base];c.label=(aliased?base:nid)+(c.alt?' Alt':'');c.renamed=nid!==base&&!aliased;
+  const aliased=nid===ALIAS.ep1[base]||nid===ALIAS.ep2[base];c.label=(aliased?base:nid)+(c.alt?' Alt':'');if(c.labelOverride)c.label=c.labelOverride;c.renamed=nid!==base&&!aliased;
   let k=isT?(e1.k||(e2.k&&!/LOOK/.test(e2.k)?e2.k:'')):(e2.k||e1.k);
   if(k)c.action=(c.alt?'ALT · ':'')+k;
   for(const f of ['A','B','C','O']){const v=(isT&&e1[f])||e2[f]||e1[f];if(v)c[f]=v}
