@@ -385,7 +385,7 @@ function blocks(){
  $('#flags').innerHTML=(news.length?`<div class="news"><b>New in the sheet · ${news.length} shot${news.length>1?'s':''} without a time slot</b>${news.join('')}</div>`:'')
   +`<b>Check before the day</b><ul>${DAY.flags.map(f=>`<li>${esc(f)}</li>`).join('')}
   ${ren.length?`<li><b>Renamed in the sheet:</b> ${esc(ren.join(', '))}</li>`:''}
-  ${nimg.length?`<li><b>New frames from the sheet:</b> ${esc(nimg.join(', '))}</li>`:''}
+
   ${gone.length?`<li><b>No longer in the sheet (still on today's schedule, check):</b> ${esc(gone.join(', '))}</li>`:''}</ul>`;
  const d=new Date(),nm=d.getHours()*60+d.getMinutes();
  $('#blocks').innerHTML=DAY.blocks.map((b,bi)=>{
