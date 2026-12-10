@@ -80,7 +80,7 @@ button:focus-visible,.shot:focus-visible,.fr:focus-visible{outline:2px solid var
 </style>
 <header class="bar"><a class="homebtn" href="./" aria-label="All days">&#9664; Days</a>
  <h1 class="cn">The Drop-Off · <span>Tue 15 Dec</span> · Ep 1 · Badchieff</h1>
- <div class="seg" role="group" aria-label="View"><button data-v="day" aria-pressed="true">Run of show</button><button data-v="live" aria-pressed="false">Live</button><button data-v="notes" aria-pressed="false">Notes</button></div> <button class="sync" id="sync" title="Pull the latest from the EP1 / EP2 sheet">Sheet sync…</button>
+ <div class="seg" role="group" aria-label="View"><button data-v="day" aria-pressed="true">Run of show</button><button data-v="live" aria-pressed="false">Live</button><button data-v="notes" aria-pressed="false">Notes</button><a href="episodes.html" style="display:inline-flex;align-items:center;padding:8px 14px;min-height:40px;border-radius:7px;color:var(--mute);font-weight:600;text-decoration:none">Episodes</a></div> <button class="sync" id="sync" title="Pull the latest from the EP1 / EP2 sheet">Sheet sync…</button>
  <div class="prog"><span id="pc"></span><i><b id="pb"></b></i><span class="clock cn" id="clk">--:--</span></div>
  <p class="sub">Badchieff + Maya. The corner, the apartment (the apartment), the reveal and goodbyes.</p>
 </header>
@@ -282,7 +282,7 @@ const cleanP=s=>String(s||'').split('\n').map(x=>x.replace(/^[\s>•\-–]+/,'')
 function parseSheet(rows,imgs){imgs=imgs||{};const order=[],SI={};
  const hi=rows.findIndex(r=>r.some(x=>/^Shot$/i.test(String(x).trim()))&&r.some(x=>/^Prompts$/i.test(String(x).trim())));if(hi<0)return null;
  const H=rows[hi].map(x=>String(x).trim().toLowerCase()),col=n=>H.findIndex(h=>h===n);
- const C={seg:col('seg.'),shot:col('shot'),k:col('key events / shot'),loc:Math.max(col('location'),col('set')),A:col('shotlist'),tj:col('trent / julia'),s:col('script elements'),p:col('prompts'),g:col('graphics'),n:col('notes'),art:col('art department')};
+ const C={seg:col('seg.'),shot:col('shot'),k:col('key events / shot'),loc:Math.max(col('location'),col('set')),A:col('shotlist'),tj:col('trent / julia'),s:col('script elements'),p:col('prompts'),g:col('graphics'),n:col('notes'),art:col('art department'),tc:col('timecode'),dur:col('duration'),cast:col('cast'),act:col('act')};
  if(C.A>=0){C.B=C.A+1;C.C=C.A+2;C.O=C.A+3}
  const out={_seg:{},_seggfx:{},_segnote:{}};let seg=null,cur=null,lastH=false;const g=(r,f)=>C[f]>=0?String(r[C[f]]||'').trim():'';
  const FIELDS=['A','B','C','O','tj','s','p','g','n','art'];
@@ -292,7 +292,7 @@ function parseSheet(rows,imgs){imgs=imgs||{};const order=[],SI={};
  for(const r of rows.slice(hi+1)){
   const B=g(r,'seg'),S=g(r,'shot'),K=g(r,'k');
   const ri=rows.indexOf(r),im=imgs[ri]||[];
-  if(B){seg=B;if(im.length)(SI[seg]=SI[seg]||[]).push(...im);out._seg[seg]=g(r,'s');if(g(r,'g'))out._seggfx[seg]=g(r,'g');if(g(r,'n'))out._segnote[seg]=g(r,'n');cur=null;lastH=true;continue}
+  if(B){seg=B;if(im.length)(SI[seg]=SI[seg]||[]).push(...im);out._seg[seg]=g(r,'s');(out._segm=out._segm||{})[seg]={k:K,loc:g(r,'loc'),tc:g(r,'tc'),dur:g(r,'dur'),cast:g(r,'cast'),act:g(r,'act')};if(g(r,'g'))out._seggfx[seg]=g(r,'g');if(g(r,'n'))out._segnote[seg]=g(r,'n');cur=null;lastH=true;continue}
   if(S){const id=/^intro$/i.test(S)?'0.1':S;cur=out[id]={k:K};order.push(id);if(im.length)(SI[id]=SI[id]||[]).push(...im);if(g(r,'loc'))cur.loc=g(r,'loc');add(cur,r);lastH=false;continue}
   if(K&&lastH&&seg){cur=out[seg]={k:K};if(im.length)(SI[seg]=SI[seg]||[]).push(...im);add(cur,r);lastH=false;continue}
   if(cur){const cid=order[order.length-1];if(im.length&&cid)(SI[cid]=SI[cid]||[]).push(...im);if(K)cur.k=cur.k?cur.k+' / '+K:K;add(cur,r,false)}lastH=false}
