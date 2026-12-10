@@ -125,7 +125,7 @@ function render(){
  for(const id of order){const sg=segOf(id);if(sg!==last){segs.push({sg,ids:[]});last=sg}segs[segs.length-1].ids.push(id)}
  let nSched=0,nNo=0;
  const html=segs.map(({sg,ids})=>{const m=(S._segm||{})[sg]||{},ss=(S._seg||{})[sg],sgx=(S._seggfx||{})[sg];
-  const rows=ids.map(id=>{const e=S[id]||{},old=inv[id]||id,when=SCHED[ep][old]||[],imgs=(SIMG[ep]||{})[id]||IMGS[ep][old]||[];
+  const rows=ids.map(id=>{const e=S[id]||{},old=inv[id]||id,when=SCHED[ep][old]||[],imgs=IMGS[ep][old]||[];
    if(id!=='0.1'||when.length){when.length?nSched++:nNo++}
    const w=when.length?when.map(x=>`<a class="${x.alt?'alt':''}" href="${x.k}.html#day">${esc(x.d)} · ${esc(x.t)}${x.alt?' · ALT':''}</a>`).join(''):'<span class="no">Not scheduled</span>';
    const cams=[['A','CAM A','var(--a)'],['B','CAM B','var(--b)'],['C','CAM C','var(--c)'],['O','OSMO / iPHONE','var(--o)']].filter(([f])=>e[f]);

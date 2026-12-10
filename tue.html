@@ -249,7 +249,7 @@ function computeDiff(){for(const ep of ['ep1','ep2']){const ids=SORDER[ep];const
   if(!base){if(Object.keys(SIMG[ep]).length){try{localStorage.setItem('dropoff-imgbase-'+ep,JSON.stringify(Object.fromEntries(Object.entries(SIMG[ep]).map(([k,v])=>[k,v.join(' ')]))))}catch(e){}}continue}
   const inv=Object.fromEntries(Object.entries(REN[ep]).map(([a,b])=>[b,a]));
   for(const [id,urls] of Object.entries(SIMG[ep])){const was=base[id]??base[inv[id]];if(was!==urls.join(' ')&&urls.length){const old=inv[id]||id;if(!GOV[old])GOV[old]=urls}}}}
-const IMG=id=>{const b=id.replace(/ Alt$/,'');return GOV[b]||GOV[ALIAS.ep2[b]]||G[id]||[]};
+const IMG=id=>G[id]||[]; /* frames come from the app only (sheet image sync turned off) */
 try{for(const ep of ['ep1','ep2']){const c=JSON.parse(localStorage.getItem('dropoff-sheet-'+ep)||'null');if(c&&c.map){SHEET[ep]=c.map;if(c.order)SORDER[ep]=c.order;if(c.img)SIMG[ep]=c.img}}}catch(e){}
 function applySheet(){computeDiff();
  const isT=DAY.ep==='ep1';
@@ -345,7 +345,7 @@ const toMin=t=>{const m=/(\d\d):(\d\d)/.exec(t);return m?(+m[1])*60+(+m[2]):null
 const isToday=()=>{const d=new Date();return d.getFullYear()===2026&&d.getMonth()===11&&d.getDate()===DAY.date};
 function slotPics(bi){const s=SLOT[bi];if(!s)return'';const f=(u,cap,cl)=>u?`<figure class="${cl||''}"><img src="${u}" alt="${esc(cap)}" data-z loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`:'';
  return `<div class="slotpics">${f(s.pic,'Schedule reference','main')}${f(s.guest,'Guest look')}${f(s.maya,'Maya look')}</div>`}
-function newCard(ep,n){const e=SHEET[ep][n.id]||{},im=(SIMG[ep]||{})[n.id]||[];
+function newCard(ep,n){const e=SHEET[ep][n.id]||{},im=[];
  return `<div class="nw"><div class="nwh"><b class="cn">${esc(n.id)}</b><span class="nsh">${ep==='ep1'?'Ep 1':'Ep 2'}</span><span class="nwt">No time decided yet</span></div>
  <p class="nwp">In the sheet it comes after <b>${esc(n.after)}</b>. Decide when to shoot it.</p>${e.k?`<p><strong>${esc(e.k)}</strong></p>`:''}
  ${im.length?`<div class="gal" style="background:none;padding:0!important">${im.map(u=>`<img src="${esc(u)}" alt="" data-z loading="lazy">`).join('')}</div>`:''}
