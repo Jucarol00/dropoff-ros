@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Drop-Off Run of Show</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f1013">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Drop-Off">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1013;--panel:#17191e;--line:#2a2e37;--ink:#eef0f4;--mute:#9aa1ad;--live:#ff6a13}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.cn{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700}
+h1{margin:0 0 4px;font-size:34px;line-height:1.05}h1 span{color:var(--live)}
+.lead{color:var(--mute);margin:0 0 20px}
+.days{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:1100px}
+a.day{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+a.day:focus-visible,a.day:hover{border-color:var(--live)}
+a.day img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.body{padding:12px 14px 14px}
+.date{font-size:26px;color:var(--live);line-height:1}
+.ep{font-size:20px;margin-top:2px}
+.sub{color:var(--mute);font-size:14px;margin-top:6px}
+.note{color:var(--mute);font-size:13px;margin-top:22px;max-width:640px}
+</style>
+</head>
+<body>
+<h1 class="cn">The Drop-Off <span>Run of Show</span></h1>
+<p class="lead">13 to 15 Dec 2026. Pick a day. Works offline once opened.</p>
+<div class="days">
+<a class="day" href="sun.html"><img src="sun.jpg" alt=""><div class="body"><div class="date cn">Sun 13 Dec</div><div class="ep cn">Host + HQ day</div><div class="sub">Maya only. All intros, bike b-roll, Zalando HQ and the closet for both episodes.</div></div></a>
+<a class="day" href="mon.html"><img src="mon.jpg" alt=""><div class="body"><div class="date cn">Mon 14 Dec</div><div class="ep cn">Ep 2 · Mariana</div><div class="sub">Mariana + Maya. The corner, the apartment (Blücherstr), the reveal and goodbyes.</div></div></a>
+<a class="day" href="tue.html"><img src="tue.jpg" alt=""><div class="body"><div class="date cn">Tue 15 Dec</div><div class="ep cn">Ep 1 · Badchieff</div><div class="sub">Badchieff + Maya. The corner, the apartment (the apartment), the reveal and goodbyes.</div></div></a>
+
+</div>
+<p class="note">Ticks and set notes (Notes tab) are saved on this phone only: use Copy all or Download in Notes at wrap. Script, prompts and graphics sync from the EP1 / EP2 sheet when online (button at the top of each day).</p>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script>
+</body>
+</html>
