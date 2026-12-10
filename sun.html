@@ -84,6 +84,13 @@ button:focus-visible,.shot:focus-visible,.fr:focus-visible{outline:2px solid var
 .rslide p{color:#c9ced7;max-width:600px;margin:14px 0 0}
 .noimg.rst{background:var(--live);color:#fff;font:700 16px "Barlow Condensed",Inter;letter-spacing:.06em}
 </style>
+<style>
+.ltop{display:flex;flex-direction:column;gap:8px;min-width:0}
+.lg2{display:flex;gap:8px;overflow-x:auto;padding:0!important;background:none!important}
+.lg2:empty{display:none}
+.lg2 img{height:auto!important;width:calc(50% - 4px)!important;max-width:none!important;aspect-ratio:16/9;object-fit:cover;border-radius:10px;flex:none}
+.lg2 img:only-child{width:100%!important}
+</style>
 </head>
 <body>
 
@@ -204,9 +211,9 @@ main{padding:16px max(2vw,12px) 60px;max-width:1400px;margin:0 auto}
 </style>
  <section class="view" id="v-live" aria-label="Live" hidden>
   <div class="live">
-   <div class="lf" id="lf"></div>
+   <div class="ltop"><div class="lf" id="lf"></div><div class="gal lg2" id="lg"></div></div>
    <div class="lside"><h2 class="cn" id="lt"></h2><p class="loc" id="ll"></p><div class="cg" id="lc"></div>
-    <div class="timer"><span class="t cn" id="tt">0:00</span><span id="ts"></span></div><div class="ticks" id="lticks" style="border:1px solid var(--line);border-radius:10px"></div><div class="gal" id="lg" style="border-radius:10px;overflow-x:auto"></div></div>
+    <div class="timer"><span class="t cn" id="tt">0:00</span><span id="ts"></span></div><div class="ticks" id="lticks" style="border:1px solid var(--line);border-radius:10px"></div></div>
    <div class="lscript"><div class="box" id="lsb"></div><div class="box"><h4>Next shot</h4><div class="nx" id="nx"></div><div id="lnote"></div></div></div>
    <div class="ctl"><button id="bp">◀ Previous</button><button class="go" id="bd">Tick shot · next ▶</button><button id="bn">Skip ▶</button><small>Keys: ← → move, space ticks the shot and advances</small></div>
   </div>
