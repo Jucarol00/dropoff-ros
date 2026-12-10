@@ -296,6 +296,8 @@ function applySheet(){computeDiff();
 applySheet();
 
 /* ---------- live sheet sync (Google Sheets "anyone with the link can view") ---------- */
+/* each '-' bullet in a camera cell is its own set-up: 1st bullet = set-up 1, 2nd = set-up 2 ... */
+const splitItems=t=>{const out=[];for(const ln of String(t||'').split('\n')){if(/^\s*[-–•]/.test(ln))out.push(ln.replace(/^\s*[-–•]+\s*/,''));else if(ln.trim()){if(out.length)out[out.length-1]+='\n'+ln.trim();else out.push(ln.trim())}}return out.filter(x=>x.trim()&&!/^[-–\s]+$/.test(x))};
 function csv(t){const R=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];
  if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}
  else if(ch==='"')q=true;else if(ch===','){r.push(f);f=''}else if(ch==='\n'){r.push(f);R.push(r);r=[];f=''}else if(ch!=='\r')f+=ch}
@@ -309,7 +311,7 @@ function parseSheet(rows,imgs){imgs=imgs||{};const order=[],SI={};
  const out={_seg:{},_seggfx:{},_segnote:{}};let seg=null,cur=null,lastH=false;const g=(r,f)=>C[f]>=0?String(r[C[f]]||'').trim():'';
  const FIELDS=['A','B','C','O','tj','s','p','g','n','art'];
  const camRow=r=>{const o={};for(const f of ['A','B','C','O']){const v=g(r,f);if(v&&!/^[-–\s]+$/.test(v))o[f]=v}return o};
- const pushSu=(o,r)=>{const cr=camRow(r),sn=parseInt(g(r,'so'));o.su=o.su||[];const n=sn||(o.su.length?o.su[o.su.length-1].n+1:1);if(Object.keys(cr).length)o.su.push({n,...cr})};
+ const pushSu=(o,r)=>{const cr=camRow(r);o.su=o.su||[];const n=o.su.length?Math.max(...o.su.map(x=>x.n))+1:1;for(const f in cr)splitItems(cr[f]).forEach((t,i)=>o.su.push({n:n+i,[f]:t}))};
  const add=(o,r,first)=>{for(const f of FIELDS){let v=g(r,f);if(!v||/^-+$/.test(v))continue;if(f==='p')v=cleanP(v);
   if(['A','B','C','O'].includes(f)&&first===false&&o[f])v=v.replace(/^[\s\-–]+/,'');
   o[f]=o[f]?o[f]+(f==='p'?'|':'\n')+v:v}};
@@ -403,7 +405,7 @@ function blocks(){
   ${b.note?`<p class="bnote">${esc(b.note)}</p>`:''}${slotPics(bi)}${shots?`<div class="shots">${shots}</div>`:''}</div></div>`}).join('');
 }
 const SUCAMS=[['A','CAM A','var(--a)'],['B','CAM B','var(--b)'],['C','CAM C','var(--c)'],['O','OSMO / iPHONE','var(--o)']];
-function setupGrid(c){const su=c.su&&c.su.length?c.su:[{n:1,A:c.A,B:c.B,C:c.C,O:c.O}];const max=Math.max(4,...su.map(s=>s.n));
+function setupGrid(c){let su=c.su&&c.su.length?c.su:null;if(!su){su=[];for(const f of ['A','B','C','O'])splitItems(c[f]).forEach((t,i)=>su.push({n:i+1,[f]:t}))}const max=Math.max(4,...su.map(s=>s.n));
  let h='<div class="sgrid"><table><thead><tr><th></th>'+SUCAMS.map(([f,l,col])=>`<th style="color:${col}">${l}</th>`).join('')+'</tr></thead><tbody>';
  for(let n=1;n<=max;n++){const rs=su.filter(s=>s.n===n);h+=`<tr${rs.length?'':' class="emp"'}><th>SETUP ${n}</th>`+SUCAMS.map(([f])=>`<td>${esc(rs.map(s=>s[f]).filter(Boolean).join('\n'))}</td>`).join('')+'</tr>'}
  return h+'</tbody></table></div>'}
